@@ -79,7 +79,7 @@ curl -i -X POST \
 Run repository checks using `just`:
 
 ```bash
-# Run tests in Docker test stage
+# Run Go tests and lint in the Docker test stage
 just test
 
 # Run full CI quality gate (tests and production build)
