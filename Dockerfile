@@ -2,13 +2,16 @@ FROM --platform=$BUILDPLATFORM golang:1.27.4-trixie@sha256:b54b2639de8c1bfe538ec
 
 WORKDIR /src
 
-COPY go.mod main.go main_test.go ./
+COPY --from=golangci/golangci-lint:v2.15.0@sha256:fbfcfd12a6f8d7f1b97b3362ca80fc2a244d46863148c73cb88e7793af96c481 /usr/bin/golangci-lint /usr/local/bin/
+COPY go.mod main.go main_test.go .golangci.yml ./
 
 RUN go mod tidy -diff && \
     unformatted="$(gofmt -l .)" && \
     test -z "$unformatted" || { echo "$unformatted"; exit 1; } && \
     go vet ./... && \
     go test -race ./...
+
+RUN golangci-lint run ./...
 
 FROM --platform=$BUILDPLATFORM golang:1.27.4-trixie@sha256:b54b2639de8c1bfe538ec5ffc45f29b1932235ac5f6d63c059853646677112d9 AS build
 

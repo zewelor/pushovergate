@@ -2,4 +2,5 @@
 !go.mod
 !main.go
 !main_test.go
+!.golangci.yml
 !LICENSE
