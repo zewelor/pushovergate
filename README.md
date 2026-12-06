@@ -89,4 +89,4 @@ just ci
 just show_dockerignore
 ```
 
-CI runs for pull requests and pushes to `main`. After CI passes, pushes to `main` publish an image, including test-only and documentation-only changes.
+CI runs for pull requests and pushes to `main` that change files outside documentation and agent skills. After CI passes, qualifying pushes to `main` publish an image, including test-only changes.
